@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>w.w.w.expense.ac.za</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="expensia">
+    <h1>Expenses</h1>
+    <p>Enter monthly net income:</p>
+    <input type="number" id="monthlyIncome">
+    <p>Enter list of your expenses below:</p>
+    <ul id="expensesList">
+      <!-- dynamically add expenses here -->
+    </ul>
+    <button onclick="addExpense()">Add Expense</button>
+    <button onclick="calculateTotal()">Calculate Total</button>
+    <p id="totalCost"></p>
+    <p id="remainingIncome"></p>
+  </div>
+  <script>
+    let expenseCount = 0;
+    let expenses = [];
+
+    function addExpense() {
+      const ul = document.getElementById('expensesList');
+      const li1 = document.createElement('li');
+      const li2 = document.createElement('li');
+      const input1 = document.createElement('input');
+      const input2 = document.createElement('input');
+      input1.type = 'text';
+      input1.placeholder = `Expense ${expenseCount + 1}`;
+      input2.type = 'number';
+      input2.placeholder = `Price ${expenseCount + 1}`;
+      li1.appendChild(input1);
+      li2.appendChild(input2);
+      ul.appendChild(li1);
+      ul.appendChild(li2);
+      expenses.push({ name: input1, price: input2 });
+      expenseCount++;
+    }
+
+    function calculateTotal() {
+      const monthlyIncome = parseFloat(document.getElementById('monthlyIncome').value);
+      let totalCost = 0;
+      expenses.forEach(expense => {
+        const value = parseFloat(expense.price.value);
+        if (!isNaN(value)) {
+          totalCost += value;
+        }
+      });
+      document.getElementById('totalCost').textContent = `Total Cost: R${totalCost.toFixed(2)}`;
+      const remainingIncome = monthlyIncome - totalCost;
+      if (remainingIncome >= 0) {
+        document.getElementById('remainingIncome').textContent = `Remaining Income: R${remainingIncome.toFixed(2)}`;
+      } else {
+        document.getElementById('remainingIncome').textContent = `You are over budget by: R${Math.abs(remainingIncome).toFixed(2)}`;
+      }
+      if (totalCost > monthlyIncome) {
+        alert('Total cost exceeds monthly income!');
+      }
+    }
+  </script>
+</body>
+</html>
